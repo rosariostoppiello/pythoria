@@ -51,6 +51,10 @@ func _ready() -> void:
 	box.add_child(play)
 	if not SaveSystem.has_save():
 		play.grab_focus.call_deferred()
+	var rank := UI.button("Ranking", "OutlineButton")
+	rank.name = "Ranking"
+	rank.pressed.connect(_show_leaderboard)
+	box.add_child(rank)
 	var opts := UI.button("Opciones", "OutlineButton")
 	opts.pressed.connect(_show_options)
 	box.add_child(opts)
@@ -91,6 +95,33 @@ func _confirm_new_game() -> void:
 	row.add_child(no)
 	box.add_child(row)
 	no.grab_focus.call_deferred()
+
+
+func _show_leaderboard() -> void:
+	var box := _open_modal("Salón de la fama")
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 28)
+	grid.add_theme_constant_override("v_separation", 6)
+	for h: String in ["#", "Aprendiz", "XP", "Racha"]:
+		grid.add_child(UI.label(h, "MutedLabel"))
+	var pos := 1
+	for e: Dictionary in Leaderboard.entries(GameState.xp, GameState.streak):
+		var cells := [str(pos), str(e["name"]), str(e["xp"]), "%d días" % e["streak"]]
+		for c: String in cells:
+			var l := UI.label(c)
+			if e["you"]:
+				l.add_theme_color_override("font_color", ThemeColors.DORADO)
+			grid.add_child(l)
+		pos += 1
+	box.add_child(grid)
+	var note := UI.label("Ranking de demostración: los demás aprendices son inventados.", "MutedLabel", HORIZONTAL_ALIGNMENT_CENTER)
+	note.add_theme_font_size_override("font_size", 15)
+	box.add_child(note)
+	var close := UI.button("Cerrar")
+	close.pressed.connect(_close_modal)
+	box.add_child(close)
+	close.grab_focus.call_deferred()
 
 
 func _show_options() -> void:

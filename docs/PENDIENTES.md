@@ -122,3 +122,8 @@
 - **"Próximamente"**: ya no hay mundos sin casitas. La pantalla y el estado del mapa siguen en el código (y en los tests, sacándole las casitas al mundo 4 durante la prueba) por si se agrega un mundo nuevo vacío.
 - **Por verificar a mano en la web**: la recursión profunda (mundo 8) se probó en Godot de escritorio; en el navegador el build release no tiene el límite de pila de GDScript y debería andar igual, pero conviene jugar el mundo 8 en la URL publicada.
 - **Fin del juego**: al vencer al Espejo Infinito se muestra el mensaje de victoria y se vuelve al mapa; no hay una pantalla de créditos.
+
+## Ranking de demostración (agregado después)
+
+- **Botón "Ranking"** en el menú principal: abre el "Salón de la fama" con aprendices **inventados** (`data/leaderboard_demo.json`) más el jugador real ("Vos", en dorado), ordenados por XP y racha. Lo arma `scripts/ui/leaderboard.gd`. Dice en pantalla que es de demostración.
+- **Pendiente**: el ranking real compartido entre jugadores necesita backend (base de datos + API + nombre de jugador). Sigue siendo de una etapa posterior.

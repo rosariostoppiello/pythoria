@@ -1,0 +1,13 @@
+{
+  "_nota": "Ranking de demostración: estos aprendices son inventados. El ranking real (compartido entre jugadores) necesita backend y es de una etapa posterior.",
+  "players": [
+    {"name": "Merlina_py", "xp": 4820, "streak": 21},
+    {"name": "LambdaLuna", "xp": 3950, "streak": 14},
+    {"name": "Sir Indentación", "xp": 3310, "streak": 9},
+    {"name": "Grimorio404", "xp": 2640, "streak": 12},
+    {"name": "Tomi del For", "xp": 1980, "streak": 5},
+    {"name": "Ana Conda", "xp": 1420, "streak": 7},
+    {"name": "Bytecita", "xp": 860, "streak": 3},
+    {"name": "Pip Install", "xp": 410, "streak": 1}
+  ]
+}
